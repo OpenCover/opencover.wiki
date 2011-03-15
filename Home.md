@@ -14,6 +14,6 @@ NOTE. Continuous Integration servers could also use this information to provide 
 
 I intend to use 'agile' practices to develop this project and I encourage anyone who wishes to be involved to also learn these techniques.
 
-1. TDD - Test Driven Development - write test, write code, rinse and repeat.
+1. TDD - [[Test Driven Development]] - write test, write code, rinse and repeat.
 2. Continuous Integration - I use a local git repository which is being monitored by a [[Team City|Continuous Integration]] server.
 3. Kanban board - I am using [[AgileZen]] to manage the stories/tasks and project flow. As this is a part-time project it helps to have such a resource to help maintain focus between development sprints (that and my partner will not let me put post-its up on the dining room wall.)
