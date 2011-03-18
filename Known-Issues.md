@@ -8,10 +8,13 @@ unknowns. There are things we don't know we don't know."
 
 # Doesn't work on XP!
 
-Description: What! Yup it would [[seem|http://weblogs.asp.net/kennykerr/archive/2009/12/24/windows-web-services-fail.aspx]] that the WWSAPI is not available for XP without jumping through a number of hoops, and even if we did manage it we doubt we'd be allowed to just post the installer here.
+### Description: 
 
-Resolution(s): 
+What! Yup it would [[seem|http://weblogs.asp.net/kennykerr/archive/2009/12/24/windows-web-services-fail.aspx]] that the WWSAPI is not available for XP without jumping through a number of hoops, and even if we did manage it we doubt we'd be allowed to just post the installer here.
+
+### Resolution(s):
+
 1. Wait until XP is no more and problem goes away. 
-3. Hope that Microsoft change their mind about distribution of WWSAPI for XP.
-2. Change the RPC/IPC mechanism e.g. [[gSOAP|http://gsoap2.sourceforge.net/]]
+2. Hope that Microsoft change their mind about distribution of WWSAPI for XP.
+3. Change the RPC/IPC mechanism e.g. [[gSOAP|http://gsoap2.sourceforge.net/]]
 
