@@ -7,6 +7,6 @@ You are going to need the following tools in order to compile this project. All 
 The following tools are also useful
 
 1. The [[sysinternals|http://technet.microsoft.com/en-us/sysinternals/default]] toolkit.
-2. .NET [[Reflector|http://reflector.red-gate.com]] - though this is now no longer free (10/03/2011); there are however copies of 6.5 wandering the internet.
+2. [[ILSpy|http://wiki.sharpdevelop.net/ilspy.ashx]]. I used to use .NET [[Reflector|http://reflector.red-gate.com]] - though this is now no longer free (10/03/2011).
 3. [[Depends|http://www.dependencywalker.com/]] - Useful tool to investigate native DLLs.
 
