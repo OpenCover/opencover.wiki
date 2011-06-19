@@ -1,1 +1,3 @@
-# What is Cyclometric Complexity?
+# Cyclomatic Complexity
+
+## What is Cyclometric Complexity?
