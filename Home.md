@@ -10,6 +10,10 @@ The main aims of this project are
 4. Better test support - I'd like to produce coverage by test but my ultimate aim is to use the information to tell me what tests currently cover the code I am working on i.e. would it be possible to run those tests first and then the rest of the tests to provide faster feedback during development. 
 NOTE. Continuous Integration servers could also use this information to provide faster feedback to users during checkins.
 
+#Usage
+
+[[Usage]] is a good place to start to see the syntax of OpenCover - it is currently a command line tool. For good reports than I recommend ReportGenerator  more details of which can be found on this page [[Reports]].
+
 # Agile
 
 I intend to use 'agile' practices to develop this project and I encourage anyone who wishes to be involved to also learn these techniques.
