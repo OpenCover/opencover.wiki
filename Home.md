@@ -12,7 +12,7 @@ NOTE. Continuous Integration servers could also use this information to provide 
 
 #Usage
 
-[[Usage]] is a good place to start to see the syntax of OpenCover - it is currently a command line tool. For good reports than I recommend ReportGenerator  more details of which can be found on this page [[Reports]].
+[[Usage]] is a good place to start to see the syntax of OpenCover - it is currently a command line tool. For good reports then I recommend ReportGenerator more details of which can be found on this page [[Reports]].
 
 # Agile
 
