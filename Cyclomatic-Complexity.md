@@ -6,3 +6,4 @@ Okay the standard resources for this topic appear to be the Thomas J McCabe pape
 
 But it seems to simplify as "number of decisions" + 1. With IL we have conditional branches, switch statements and we also have try/catch/fault/filter statements (I didn't include try/finally as this to me is part of the original path).
 
+For now I have decided the leverage the Cyclomatic Complexity metric as produced by the Gendarme [AvoidComplexMethodsRule](https://github.com/mono/mono-tools/blob/master/gendarme/rules/Gendarme.Rules.Maintainability/AvoidComplexMethodsRule.cs). It also uses Mono.Cecil and so is easy to integrate into OpenCover.
