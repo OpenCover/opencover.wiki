@@ -1,4 +1,3 @@
-<p>Currently there are no binary deployables (don't worry they are on the to do list) so you will be required to build the code.</p>
 <p>There is only a console option which has the following options.</p>
 <p><b>-?</b> - show help</p>
 <p>or</p>
