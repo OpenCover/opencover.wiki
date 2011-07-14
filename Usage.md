@@ -12,5 +12,5 @@
 <p><b>-filters:<i>&lt;filters&gt;</i></b> - filters to employ to limit the scope of the coverage. Using PartCover syntax, where (+|-)[Assembly-Filter]Type-Filter <br/>i.e. <br/> <b>+[Open*]*</b> include all types in assemblies starting with Open, <br/><b>-[*]Core*</b> exclude all types in the Core namespace. If no filters supplied then use the default inclusive filter <b>+[*]*</b>. <br/>NOTE: Multiple filters can be applied by separating them with spaces.</p>
 <p><b>-nodefaultfilters</b> - do not apply the default exclusion filters <b>-[System*]*</b>, <b>-[Microsoft*]*</b></p>
 <p>or</p>
-<p>NOTE: If your argument requires spaces then use quotes i.e. -targetargs:&quote;arg1 arg2 arg3&quote;</p>
+<p>NOTE: If your argument requires spaces then use quotes i.e. -targetargs:"arg1 arg2 arg3"</p>
 
