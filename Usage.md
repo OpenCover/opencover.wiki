@@ -6,7 +6,7 @@
 <p><b>-targetdir:<i>&lt;target directory&gt;</i></b> - the directory to execute the target application in</p>
 <p><b>-targetargs:<i>&lt;target arguments&gt;</i></b> - the arguments to pass to the target application in</p>
 <p><b>-register[<i>:user</i>]</b> - dynamically register the profiler, use "user" if current user does not have admin rights. Alternatively preregister the profiler using regsvr32.exe</p>
-<p><b>-arch:<i>32|64</i></b> - if target application is not 32bit only use the -arch:64 switch; default is -arch:32</p>
+<p><b>-mergebyhash</b> - use to merge assemblies by their file hash (mainly used for MSTest users)</p>
 <p><b>-output:<i>&lt;output file&gt;</i></b> - the name of the output file</p>
 <p><b>-filters:<i>&lt;filters&gt;</i></b> - filters to employ to limit the scope of the coverage. Using PartCover syntax, where (+|-)[Assembly-Filter]Type-Filter <br/>i.e. <br/> <b>+[Open*]*</b> include all types in assemblies starting with Open, <br/><b>-[*]Core*</b> exclude all types in the Core namespace. If no filters supplied then use the default inclusive filter <b>+[*]*</b>. <br/>NOTE: Multiple filters can be applied by separating them with spaces.</p>
 <p><b>-nodefaultfilters</b> - do not apply the default exclusion filters <b>-[System*]*</b>, <b>-[Microsoft*]*</b></p>
