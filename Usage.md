@@ -8,8 +8,8 @@
 <p><b>-register[<i>:user</i>]</b> - dynamically register the profiler, use "user" if current user does not have admin rights. Alternatively preregister the profiler using regsvr32.exe</p>
 <p><b>-mergebyhash</b> - used to merge assembly results by their file hash (mainly used for MSTest users)</p>
 <p><b>-output:<i>&lt;output file&gt;</i></b> - the name of the output file</p>
-<p><b>-filters:<i>&lt;filters&gt;</i></b> - filters to employ to limit the scope of the coverage. Using PartCover syntax, where (+|-)[Assembly-Filter]Type-Filter <br/>i.e. <br/> <b>+[Open*]*</b> include all types in assemblies starting with Open, <br/><b>-[*]Core*</b> exclude all types in the Core namespace. If no filters supplied then use the default inclusive filter <b>+[*]*</b>. <br/>NOTE: Multiple filters can be applied by separating them with spaces.</p>
+<p><b>-filter:<i>&lt;filters&gt;</i></b> - filters to employ to limit the scope of the coverage. Using PartCover syntax, where (+|-)[Assembly-Filter]Type-Filter <br/>i.e. <br/> <b>+[Open*]*</b> include all types in assemblies starting with Open, <br/><b>-[*]Core.*</b> exclude all types in the Core namespace regardless of the assembly. If no filters are supplied then the default inclusive filter <b>+[*]*</b> is applied automatically. <br/>NOTE: Multiple filters can be applied by separating them with spaces and enclosing them with quotes i.e. <b>-filter:"+[*]* -[A*]Name.*"</b> .<br/>NOTE: Exclusion filters take precedence over inclusion filters.</p>
 <p><b>-nodefaultfilters</b> - do not apply the default exclusion filters <b>-[System]*</b>, <b>-[System.*]*</b>, <b>-[mscorlib]*</b> and <b>-[Microsoft.VisualBasic]*</b></p>
-<p>or</p>
-<p>NOTE: If your argument requires spaces then use quotes i.e. -targetargs:"arg1 arg2 arg3"</p>
+<p>Finally the following notes apply to all arguments that may have spaces.<br/>NOTE: If your argument requires spaces then use quotes i.e. <b>-targetargs:"arg1 arg2 arg3"</b><br/>
+NOTE: If your argument needs to escape quotes i.e. to pass arguments with spaces to that target process then you can use \" <br/> i.e. <b>-targetargs:"\"c:\program files\" xyz"</b></p>
 
