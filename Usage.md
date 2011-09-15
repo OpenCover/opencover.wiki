@@ -14,6 +14,6 @@
 <p>Finally the following notes apply to all arguments that may have spaces.<br/>
 NOTE: If your argument requires spaces then use quotes i.e. <b>-targetargs:"arg1 arg2 arg3"</b><br/>
 NOTE: If your argument needs to escape quotes i.e. to pass arguments with spaces to that target process then you can use \" <br/> i.e. <b>-targetargs:"\"c:\program files\" xyz"</b><br/>
-NOTE: When using PowerShell and your argument requires spaces then use then the quotes must be before the argument name i.e. <b>"-targetargs:arg1 arg2 arg3"</b>. Interestingly this format can be use for a command file as well.<br/>
+NOTE: When using PowerShell and your argument requires spaces then the quotes must be before the argument name i.e. <b>"-targetargs:arg1 arg2 arg3"</b>. Interestingly this format can be use for a command file as well.<br/>
 </p>
 
