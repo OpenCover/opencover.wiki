@@ -1,3 +1,4 @@
+<p>NOTE: When you install OpenCover, either by MSI, NuGet package or ZIP file, there is supplied documentation that is much richer than the wiki pages.</p> 
 <p>There is only a console option which has the following options.</p>
 <p><b>-?</b> - show help</p>
 <p>or</p>
@@ -6,6 +7,7 @@
 <p><b>-targetdir:<i>&lt;target directory&gt;</i></b> - the directory to execute the target application in</p>
 <p><b>-targetargs:<i>&lt;target arguments&gt;</i></b> - the arguments to pass to the target application in</p>
 <p><b>-register[<i>:user</i>]</b> - dynamically register the profiler, use "user" if current user does not have admin rights. Alternatively preregister the profiler using regsvr32.exe</p>
+<p><b>-oldStyle</b> - <i>ONLY</i> use this option if you are encountering MissingMethodExceptionException like errors when the code is run under OpenCover. The issue could be down to <i>ngen /Profile</i> of the mscorlib which then interferes with the instrumentation.</p> 
 <p><b>-mergebyhash</b> - used to merge assembly results by their file hash (mainly used for MSTest users)</p>
 <p><b>-output:<i>&lt;output file&gt;</i></b> - the name of the output file</p>
 <p><b>-filter:<i>&lt;filters&gt;</i></b> - filters to employ to limit the scope of the coverage. Using PartCover syntax, where (+|-)[Assembly-Filter]Type-Filter <br/>i.e. <br/> <b>+[Open*]*</b> include all types in assemblies starting with Open, <br/><b>-[*]Core.*</b> exclude all types in the Core namespace regardless of the assembly. If no filters are supplied then the default inclusive filter <b>+[*]*</b> is applied automatically. <br/>NOTE: Multiple filters can be applied by separating them with spaces and enclosing them with quotes i.e. <b>-filter:"+[*]* -[A*]Name.*"</b> .<br/>NOTE: Exclusion filters take precedence over inclusion filters.</p>
