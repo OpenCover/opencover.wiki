@@ -1,20 +1,69 @@
-<p>NOTE: When you install OpenCover, either by MSI, NuGet package or ZIP file, there is supplied documentation that is much richer than the wiki pages.</p> 
-<p>There is only a console option which has the following options.</p>
-<p><b>-?</b> - show help</p>
-<p>or</p>
-<p><b>-target:<i>&lt;path to target&gt;</i></b> - the target application</p>
-<p>the following arguments are optional</p>
-<p><b>-targetdir:<i>&lt;target directory&gt;</i></b> - the directory to execute the target application in</p>
-<p><b>-targetargs:<i>&lt;target arguments&gt;</i></b> - the arguments to pass to the target application in</p>
-<p><b>-register[<i>:user</i>]</b> - dynamically register the profiler, use "user" if current user does not have admin rights. Alternatively preregister the profiler using regsvr32.exe</p>
-<p><b>-oldStyle</b> - <i>ONLY</i> use this option if you are encountering MissingMethodExceptionException like errors when the code is run under OpenCover. The issue could be down to <i>ngen /Profile</i> of the mscorlib which then interferes with the instrumentation.</p> 
-<p><b>-mergebyhash</b> - used to merge assembly results by their file hash (mainly used for MSTest users)</p>
-<p><b>-output:<i>&lt;output file&gt;</i></b> - the name of the output file</p>
-<p><b>-filter:<i>&lt;filters&gt;</i></b> - filters to employ to limit the scope of the coverage. Using PartCover syntax, where (+|-)[Assembly-Filter]Type-Filter <br/>i.e. <br/> <b>+[Open*]*</b> include all types in assemblies starting with Open, <br/><b>-[*]Core.*</b> exclude all types in the Core namespace regardless of the assembly. If no filters are supplied then the default inclusive filter <b>+[*]*</b> is applied automatically. <br/>NOTE: Multiple filters can be applied by separating them with spaces and enclosing them with quotes i.e. <b>-filter:"+[*]* -[A*]Name.*"</b> .<br/>NOTE: Exclusion filters take precedence over inclusion filters.</p>
-<p><b>-nodefaultfilters</b> - do not apply the default exclusion filters <b>-[System]*</b>, <b>-[System.*]*</b>, <b>-[mscorlib]*</b> and <b>-[Microsoft.VisualBasic]*</b></p>
-<p><b>-returntargetcode</b> - set the DOS errorlevel to the errrorlevel returned by <b>-target</b>.
-<p>Finally the following notes apply to all arguments that may have spaces.<br/>
-NOTE: If your argument requires spaces then use quotes i.e. <b>-targetargs:"arg1 arg2 arg3"</b><br/>
-NOTE: If your argument needs to escape quotes i.e. to pass arguments with spaces to that target process then you can use \" <br/> i.e. <b>-targetargs:"\"c:\program files\" xyz"</b><br/>
-NOTE: When using PowerShell and your argument requires spaces then the quotes must be before the argument name i.e. <b>"-targetargs:arg1 arg2 arg3"</b>. Interestingly this format can be used for a command file as well.<br/>
-NOTE: If you are using NUNit to run your tests, NUnit is your target application. The dll that contains the unit tests fro the Application Under Test (AUT) goes in the targetargs argument because NUnit is responsible for running it. Example: <b>OpenCover.Console.exe -target:"C:\Program Files (x86)\NUnit 2.6\bin\nunit-console.exe" -targetargs:"/nologo /noshadow C:\AUT\Ihavethetests.dll" - filter:"+[*]* -[Ihavethetests*]*" -register:user</b></p>
+NOTE: When you install OpenCover, either by MSI, NuGet package or ZIP file, there is [supplied documentation](https://github.com/sawilde/opencover/blob/master/main/OpenCover.Documentation/Usage.pdf) that is much richer than the wiki pages. 
+
+## Console Application Usage
+### Mandatory Arguments
+* `-target:<path to target>` - The name of the target application or service that will be started; this can also be a path to the target application.
+
+or
+
+* `-?` - show help
+
+### Optional Arguments
+* <a id="coverbytest"/>`-coverbytest:<filter>[;<filter>][;<filter>]` - Gather coverage by test by analysing the assemblies that match these filters for Test methods. Currently only MSTest and NUnit tests are supported; other frameworks can be added on request – please raise support request on GitHub.
+* <a id="enableperformancecounters"/>`-enableperformancecounters` - “Administrator” privileges required. Allows the monitoring in “Performance Monitor” of the following values (they are usually cleared at the end of a performance run):
+    1.	“messages remaining on the queue”
+    2.	“number of messages processed”
+* <a id="excludebyattribute"/>`-excludebyattribute:<filter>[;filter][;filter]` - Exclude a class or method by filter(s) that match attributes that have been applied. An `*` can be used as a wildcard.
+* <a id="excludebyfile"/>`-excludebyfile:<filter>[;<filter>][;<filter>]` - Exclude a class (or methods) by filter(s) that match the filenames. An `*` can be used as a wildcard.
+* <a id="filter"/>`-filter:<filters>` - A list of filters to apply to selectively include or exclude assemblies and classes from coverage results. Using PartCover syntax, where `(+|-)[Assembly-Filter]Type-Filter`.  For example `+[Open*]*` includes all types in assemblies starting with _Open_, `-[*]Core.*` exclude all types in the _Core_ namespace regardless of the assembly. If no filters are supplied then the default inclusive filter `+[*]*` is applied automatically. See [Understanding Filters](#understandingfilters) for more information.
+    * NOTE: Multiple filters can be applied by separating them with spaces and enclosing them with quotes: `-filter:"+[*]* -[A*]Name.*"` 
+    * NOTE: Exclusion filters take precedence over inclusion filters.
+* <a id="hideskipped"/>`-hideskipped:File|Filter|Attribute|MissingPdb|All` - Remove information from output file (-output:) that relates to classes/modules that have been skipped (filtered) due to the use of the switches [`–excludebyfile`](#excludebyfile), [`-excludebyattribute`](#excludebyattribute) and [`–filter`](#filter) or where the PDB is missing.  Multiple arguments can be used by separating them with a semicolon, e.g. `-hideskipped:File;MissingPdb;Attribute`
+* <a id="log"/>`-log:[Off|Fatal|Error|Warn|Info|Debug|Verbose|All]` - Change the logging level, default is set to Info. Logging is based on log4net logging levels and appenders.
+* <a id="mergebyhash"/>`-mergebyhash` - Under some scenarios e.g. using MSTest, an assembly may be loaded many times from different locations. This option is used to merge the coverage results for an assembly regardless of where it was loaded assuming the assembly has the same file-hash in each location.
+* <a id="nodefaultfilters"/>`-nodefaultfilters` - A list of default exclusion filters are usually applied, this option can be used to turn them off. The default filters are:
+    * `-[System]*`
+    * `-[System.*]*`
+    * `-[mscorlib]*` 
+    * `-[mscorlib.*]*` 
+    * `-[Microsoft.VisualBasic]*`
+* <a id="oldStyle"/>`-oldStyle` - Use old style instrumentation – the instrumentation is not Silverlight friendly and is provided to support environments where mscorlib instrumentation is not working.  _ONLY_ use this option if you are encountering `MissingMethodExceptionException` like errors when the code is run under OpenCover. The issue could be down to _ngen /Profile_ of the mscorlib which then interferes with the instrumentation. 
+* <a id="output"/>`-output:<output file>` - The location and name of the output Xml file. If no value is supplied then the current directory will be used and the output filename will be `results.xml`.
+* <a id="register"/>`-register[:user]` - Use this switch to register and de-register the code coverage profiler. Alternatively use the optional `user` argument to do per-user registration where the user account does not have administrative permissions. Alternatively use an administrative account to register the profilers using the _regsvr32_ utility.
+* <a id="returntargetcode"/>`-returntargetcode[:<opencoverreturncodeoffset>]` - Return the target process return code instead of the OpenCover console return code. Use the offset to return the OpenCover console at a value outside the range returned by the target process. 
+* <a id="service"/>`-service` - The value provided in the target parameter is the name of a service rather than a name of a process. “Administrator” privileges recommended. 
+* <a id="showunvisited"/>`-showunvisited` - Show a list of unvisited methods and classes after the coverage run is finished and the results are presented.
+* <a id="skipautoprops"/>`-skipautoprops` - Neither track nor record auto-implemented properties. That is, skip getters and setters like these: `public bool Service { get; set; }`
+* <a id="targetargs"/>`-targetargs:<target arguments>` - Arguments to be passed to the target process.
+* <a id="targetdir"/>`-targetdir:<target directory>` - The path to the target directory; if the target argument already contains a path then this argument can be used to provide an alternate path where PDB files may be found. 
+* <a id="threshold"/>`-threshold:<max visit count>` - Limits the number of visit counts recorded/reported for an instrumentation point. May have some performance gains as it can reduce the number of messages sent from the profiler. Coverage results should not be affected but will have an obvious impact on the Visit Counts reported.
+
+
+### Notes on Spaces in Arguments
+* If your argument requires spaces then use quotes i.e. `-targetargs:"arg1 arg2 arg3"`
+* If your argument needs to escape quotes i.e. to pass arguments with spaces to that target process then you can use `\"`  i.e. `-targetargs:"\"c:\program files\" xyz"`
+* When using PowerShell and your argument requires spaces then the quotes must be before the argument name i.e. `"-targetargs:arg1 arg2 arg3"`. Interestingly this format can be used for a command file as well.
+* If you are using NUnit to run your tests, NUnit is your target application. The dll that contains the unit tests foo the Application Under Test (AUT) goes in the **targetargs** argument because NUnit is responsible for running it. For example:
+```
+OpenCover.Console.exe -target:"C:\Program Files (x86)\NUnit 2.6\bin\nunit-console.exe" 
+  -targetargs:"/nologo /noshadow C:\AUT\Ihavethetests.dll" -filter:"+[*]* -[Ihavethetests*]*" -register:user
+```
+
+### <a id="understandingfilters"/>Understanding Filters
+Filters are core to understanding how OpenCover works and how it is determined which assemblies are to be instrumented to provide coverage results.
+
+Filters can be inclusive and exclusive represented by `+` and `–` prefix respectively, where exclusive (`-`) filters take precedence over inclusive (`+`) filters.
+
+The next part of a filter is the module-filter and usually this happens to be the same name as the assembly but without the extension and this rule will normally apply 99.999% of the time. If this filter isn’t working look in the coverage XML and compare the found `<ModuleName/>` entries against the filter.
+The final part of the filter is the class-filter and this also includes the namespace part of the class as well.
+
+**Examples**
+
+* `+[Open*]* -[Open.Test]*`    
+    Include all classes in modules starting with Open.* but exclude all those in modules Open.Test.
+
+* `+[Open]* -[Open]Data.*`    
+    Include all classes in module Open but exclude all classes in the Data namespace.
+
+* `+[Open]* -[Open]*Attribute`    
+    Include all classes in module Open but exclude all classes ending with Attribute.
