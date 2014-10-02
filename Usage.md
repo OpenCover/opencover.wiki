@@ -1,4 +1,4 @@
-NOTE: When you install OpenCover, either by MSI, NuGet package or ZIP file, there is [supplied documentation](https://github.com/sawilde/opencover/blob/master/main/OpenCover.Documentation/Usage.pdf) that is much richer than the wiki pages. 
+NOTE: When you install OpenCover, either by MSI, NuGet package or ZIP file, there is [supplied documentation](https://github.com/opencover/opencover/blob/master/main/OpenCover.Documentation/Usage.pdf) that is much richer than the wiki pages. 
 
 ## Console Application Usage
 ### Mandatory Arguments
