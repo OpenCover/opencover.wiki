@@ -10,11 +10,11 @@ The metrics that OpenCover is looking to address in the near future are
 ### Statement Coverage (Implemented)
 OpenCover uses the PDB files determine which lines of code are associated with each line of source code and then instruments each sequence point to record the hit.
 
-### Method Coverage (Not Implemented)
-This will require just instrumenting the first instruction to record a hit. This will be useful for recording visits to those "auto" imlemented methods that have no source code i.e. constructors and "auto" properties. This coverage can be gathered without any need to access PDB files and has the least performance impact.
+### Method Coverage (Implemented)
+This is built into the sequence coverage points. Auto-implemented properties can be ignored.
 
-### Branch Coverage (Not Implemented)
-Will involve analysing the branches or IL to determine where to instrument the code, this would not require access to the PDBs. Alternatively OpenCover currently records the order of that the sequence points were visited so the branch analysis could be determined statically after an anlysis run.
+### Branch Coverage (Implemented)
+OpenCover used mono.Cecil to analyse the branches or IL to determine where to instrument the code.
  
 
 
