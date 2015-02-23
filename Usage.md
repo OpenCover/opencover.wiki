@@ -21,6 +21,7 @@ or
 * <a id="hideskipped"/>`-hideskipped:File|Filter|Attribute|MissingPdb|All` - Remove information from output file (-output:) that relates to classes/modules that have been skipped (filtered) due to the use of the switches [`–excludebyfile`](#excludebyfile), [`-excludebyattribute`](#excludebyattribute) and [`–filter`](#filter) or where the PDB is missing.  Multiple arguments can be used by separating them with a semicolon, e.g. `-hideskipped:File;MissingPdb;Attribute`
 * <a id="log"/>`-log:[Off|Fatal|Error|Warn|Info|Debug|Verbose|All]` - Change the logging level, default is set to Info. Logging is based on log4net logging levels and appenders.
 * <a id="mergebyhash"/>`-mergebyhash` - Under some scenarios e.g. using MSTest, an assembly may be loaded many times from different locations. This option is used to merge the coverage results for an assembly regardless of where it was loaded assuming the assembly has the same file-hash in each location.
+* <a id="mergeoutput"/>`-mergeoutput` - Allow to merge the results with an existing file.
 * <a id="nodefaultfilters"/>`-nodefaultfilters` - A list of default exclusion filters are usually applied, this option can be used to turn them off. The default filters are:
     * `-[System]*`
     * `-[System.*]*`
