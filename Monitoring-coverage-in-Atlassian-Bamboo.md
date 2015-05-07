@@ -27,6 +27,8 @@ The following XSLT will transform OpenCover's XML output to the old NCover 1.x f
       </xsl:template>
     </xsl:stylesheet>
 
+If Branch coverage is wanted, simply replace `SequencePoints/SequencePoint` by `BranchPoints/BranchPoint`.
+
 Example MSBuild target.
 
     <!-- example msbuild target -->
@@ -39,3 +41,5 @@ Example MSBuild target.
         XslInputPath="$(MSBuildProjectDirectory)\opencover_to_ncover.xslt" 
         OutputPaths="$(TestsDir)\%(CoverageFiles.FileName).ncover.xml" />
     </Target>
+
+The ncover.xml file needs to be in a separate folder to point the build configuration to it. Open the build job's configuration page and select the "Miscellaneous" tab. You'll see the *Where should Bamboo look for the NCover code-coverage output?* option, where you can enter the path of the directory containing the output.
