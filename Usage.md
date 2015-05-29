@@ -9,7 +9,7 @@ or
 * `-?` - show help
 
 ### Optional Arguments
-* <a id="coverbytest"/>`-coverbytest:<filter>[;<filter>][;<filter>]` - Gather coverage by test by analysing the assemblies that match these filters for Test methods. Currently only MSTest and NUnit tests are supported; other frameworks can be added on request – please raise support request on GitHub.
+* <a id="coverbytest"/>`-coverbytest:<filter>[;<filter>][;<filter>]` - Gather coverage by test by analysing the assemblies that match these filters for Test methods. Currently only MSTest, XUnit, and NUnit tests are supported; other frameworks can be added on request – please raise support request on GitHub.
 * <a id="enableperformancecounters"/>`-enableperformancecounters` - “Administrator” privileges required. Allows the monitoring in “Performance Monitor” of the following values (they are usually cleared at the end of a performance run):
     1.	“messages remaining on the queue”
     2.	“number of messages processed”
