@@ -8,4 +8,4 @@ Because of TDD, the code tends to be what is required and no more i.e. do not ex
 
 [[NUnit|http://www.nunit.org/]] and [[Moq|http://code.google.com/p/moq/]] are my tools of choice on the .NET platform. I have decided to try [[Google Test|http://code.google.com/p/googletest/]] for the C++ code. However this code deals very heavily with the RunTime and so these tests may be more integration tests than unit tests.
 
-I am also using [[Team City|Continuous Integration]] to gather the results of these tests.
+I am also using [[AppVeyor|https://ci.appveyor.com/project/sawilde/opencover]] to gather the results of these tests.
