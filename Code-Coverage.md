@@ -3,6 +3,7 @@
 There are many different coverage metrics and different coverage tool offerings have a tendency to cover overlapping metrics. A good analysis of different metrics can be found [[here|http://www.bullseye.com/paper.html]] for anyone interested in the subject.
 
 The metrics that OpenCover was looking to address when it started were
+
 1. Statement Coverage i.e. what lines have been covered.
 2. Method Coverage i.e. what methods have been covered.
 3. Branch Coverage i.e. which branches were taken. This is related to [[cyclometric complexity|http://en.wikipedia.org/wiki/Cyclomatic_complexity]]
