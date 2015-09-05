@@ -1,10 +1,19 @@
+# CI environment
 Now using [AppVeyor](https://ci.appveyor.com/project/sawilde/opencover).
 
-[OLD]
-Previously used [Atlassian Bamboo](https://opencover.atlassian.net/builds/browse/OPC-OC/latest).
+# Development environment
+The is a batch script that executes build scripts using NAnt scripts; It was a thing 5 years ago and as it is still working I am not going to change it... yet.
 
-The Continuous integration server is setup to build all debug and release versions of both 32 and 64 bit builds. It is also configured to run the NUnit tests for the C# project and the gTest C++ tests; 11 tests, the results however are not shown in TeamCity.
+Examples:
 
-The results are below (from a TeamCity setup).
+1. To build and test the debug build
 
-[[images/TeamCity.png|TeamCity results as of 16 Apr 2011]]
+    > build.bat
+
+2. To build and test the release build - just like the build server (but with your own strong name key)
+
+    > build.bat create-release
+
+3. To run the [dog food](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) tests; this is where OpenCover is used to get the coverage of its own tests.
+
+    > build.bat dogfood-release 
