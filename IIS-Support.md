@@ -9,7 +9,7 @@ However for those who really want to run against a full blown IIS then the follo
 The trick is to start OpenCover to run the w3wp.exe process in debug mode e.g.
 
 > OpenCover.Console.exe -target:C:\Windows\System32\inetsrv\w3wp.exe -targetargs:-debug 
--targetdir:C:\Inetpub\wwwwoot\MyWebApp\bin\ -filter:+[*]* -register:user
+-targetdir:C:\Inetpub\wwwwoot\MyWebApp\bin\ -filter:+[\*]\* -register:user
 
 There are some prerequisites though:
 
