@@ -7,5 +7,7 @@ The trick (user supplied) is to use the `--lib` argument of dnx.exe e.g.
         -output:coverage.xml 
         -filter:+[Website]*
 
+In Continuous Integration environments (like AppVeyor), it might be necessary to run a `dnu build` before being able to use the generated artifacts. This is especially true when working with DNX class libraries which have no entry point by themselves.
+
 
 
