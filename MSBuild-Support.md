@@ -1,19 +1,19 @@
-You can use standard `Exec` MsBuild task to run OpenCover from your MsBuild script, but it will require from you to craft command carefully taking into account that you need to escape parameters.
-To simplify use of OpenCover from MsBuild there is a custom task to run OpenCover.
-# Integration with MsBuild
-Custom task assembly could be found in MsBuild sub-folder in OpenCover distribution.
-To add task to your MsBuild script, attach task assembly using `UsingTask` task
+You can use standard `Exec` MSBuild task to run OpenCover from your MSBuild script, but it will require from you to craft command carefully taking into account that you need to escape parameters.
+To simplify use of OpenCover from MSBuild there is a custom task to run OpenCover.
+# Integration with MSBuild
+Custom task assembly could be found in `MSBuild` sub-folder in OpenCover distribution.
+To add task to your MSBuild script, attach task assembly using `UsingTask` task
 ```xml
 <UsingTask AssemblyFile="<PUT YOUR PATH TO ASSEMBLY HERE>\OpenCover.MSBuild.dll" TaskName="OpenCover.MSBuild.OpenCover" />
 ```
-or `Import` OpenCover.targets file from MsBuild folder and provide path to task assembly using `OpenCoverMSBuildTasksPath` property.
+or `Import` OpenCover.targets file from `MSBuild` folder and provide path to task assembly using `OpenCoverMSBuildTasksPath` property.
 ```xml
 <PropertyGroup>
   <OpenCoverMSBuildTasksPath>PUT YOUR PATH TO ASSEMBLY HERE</OpenCoverMSBuildTasksPath>
 </PropertyGroup>
 <Import Project="$(OpenCoverMSBuildTasksPath)\OpenCover.targets" />
 ```
-After that you can call OpenCover from your MsBuild script using `OpenCover` task.
+After that you can call OpenCover from your MSBuild script using `OpenCover` task.
 Example:
 ```xml
 <OpenCover
