@@ -76,4 +76,4 @@ The final part of the filter is the class-filter and this also includes the name
 * `+[Open]* -[Open]*Attribute`    
     Include all classes in module Open but exclude all classes ending with Attribute.
 
-**Note**: This values are case-sensitive. 
+**Note**: This filters are case-sensitive. 
