@@ -1,4 +1,4 @@
-#Contributor License Agreement
+# Contributor License Agreement
 
 Recently OpenCover hooked in [cla-assitant.io](https://cla-assistant.io/) to manage the automate signing process of CLAs to cover contributions to the project. I have tried to think about what questions people may have and answered them below. If you have any further questions please reach out and I'll try and help. 
 
