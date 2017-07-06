@@ -16,16 +16,18 @@ But if your target is full .Net framework, you can just change the PDB format in
 
 Just add to .csproj
 
-    <PropertyGroup >
+     <PropertyGroup >
          <DebugType>full</DebugType>
          <DebugSymbols>True</DebugSymbols>
-     </PropertyGroup>
+      </PropertyGroup>
 
 And OpenCover will be able to instrument your projects.
 
-Alternatively you can use  Visual Studio to open Project Properties->Build ->Advanced->Output->Debugging Information change to Full from Portable. However It will add to csproj file setting with specific build condition 
-   <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|netstandard1.6|AnyCPU'">
-       <DebugType>full</DebugType>
-       <DebugSymbols>True</DebugSymbols>
-    </PropertyGroup>
+Alternatively you can use  Visual Studio to open Project Properties->Build ->Advanced->Output->Debugging Information change to Full from Portable. However It will add to csproj file setting with specific build condition, e.g.  
+
+     <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|netstandard1.6|AnyCPU'">
+        <DebugType>full</DebugType>
+        <DebugSymbols>True</DebugSymbols>
+     </PropertyGroup>
+
 Normally you want to apply it for all options, so you will need to edit csproj file anyway  to remove  the condition.
