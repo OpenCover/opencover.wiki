@@ -19,4 +19,4 @@ NOTE. Continuous Integration servers could also use this information to provide 
 I intend to use 'agile' practices to develop this project and I encourage anyone who wishes to be involved to also learn these techniques.
 
 1. TDD - [[Test Driven Development|TDD]] - write test, write code, rinse and repeat.
-2. Continuous Integration - I used to use local git repository which is being monitored by a [[Team City|Continuous Integration]] server, now however I use [Atlassian Bamboo](https://opencover.atlassian.net/builds/browse/OPC-OC/latest) which monitor mainline builds as well as my own personal commits to my own [fork](https://opencover.atlassian.net/builds/browse/OPC-COMSW/latest)
+2. Continuous Integration - We currently use [AppVeyor](https://ci.appveyor.com/project/sawilde/opencover) for all our builds.
