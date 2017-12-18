@@ -1,4 +1,5 @@
-<pre>"Testing shows the presence, not the absence of bugs" - [[Dijkstra|http://en.wikiquote.org/wiki/Edsger_W._Dijkstra]]</pre>
+`"Testing shows the presence, not the absence of bugs"` - [[Dijkstra|http://en.wikiquote.org/wiki/Edsger_W._Dijkstra]]
+
 ## Code Coverage
 There are many different coverage metrics and different coverage tool offerings have a tendency to cover overlapping metrics. A good analysis of different metrics can be found [[here|http://www.bullseye.com/paper.html]] for anyone interested in the subject.
 
