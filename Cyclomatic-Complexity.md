@@ -12,4 +12,6 @@ For now I have decided to leverage the Cyclomatic Complexity metric as produced 
 
 [NPath complexity explained](https://modess.io/npath-complexity-cyclomatic-complexity-explained/)
 
+[PMD documentation example of NPath complexity path](https://pmd.github.io/pmd-6.0.1/pmd_java_metrics_index.html#npath-complexity-npath)
+
 [OpenCover NPath implementation](https://github.com/OpenCover/opencover/blob/master/main/OpenCover.Framework/Persistance/BasePersistance.cs#L414)
