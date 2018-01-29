@@ -10,6 +10,6 @@ For now I have decided to leverage the Cyclomatic Complexity metric as produced 
 
 ## What is NPath Complexity?
 
-[OpenCover NPath implementation](https://github.com/OpenCover/opencover/blob/master/main/OpenCover.Framework/Persistance/BasePersistance.cs#L414)
-
 [NPath complexity explained](https://modess.io/npath-complexity-cyclomatic-complexity-explained/)
+
+[OpenCover NPath implementation](https://github.com/OpenCover/opencover/blob/master/main/OpenCover.Framework/Persistance/BasePersistance.cs#L414)
