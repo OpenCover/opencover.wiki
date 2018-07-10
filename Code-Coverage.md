@@ -7,7 +7,7 @@ The metrics that OpenCover was looking to address when it started were:
 
 1. Statement Coverage i.e. what lines have been covered.
 2. Method Coverage i.e. what methods have been covered.
-3. Branch Coverage i.e. which branches were taken. This is related to [[cyclometric complexity|http://en.wikipedia.org/wiki/Cyclomatic_complexity]]
+3. Branch Coverage i.e. which branches were taken. This is related to [[cyclomatic complexity|http://en.wikipedia.org/wiki/Cyclomatic_complexity]]
 
 ### Statement Coverage (Implemented)
 OpenCover uses the PDB files to determine which lines of code are associated with each line of source code and then instruments each sequence point to record the hit.
