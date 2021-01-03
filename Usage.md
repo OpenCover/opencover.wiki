@@ -13,7 +13,7 @@ or
 * `-version` - to print the current version and exit.
 
 ### Optional Arguments
-* <a id="coverbytest"/>`-coverbytest:<assemblyfilter>[;<assemblyfilter>][;<assemblyfilter>]` - Gather coverage by test by analysing the assemblies that match these filters for Test methods. 
+* <a id="coverbytest"/>`-coverbytest:<dllfilter>[;<dllfilter>][;<dllfilter>]` - Gather coverage by test by analysing the assemblies that match these filters for test assemblies. An `*` can be used as a wildcard.
 
   e.g. `-coverbytest:*.Test.dll`
 
@@ -21,8 +21,10 @@ or
 * <a id="enableperformancecounters"/>`-enableperformancecounters` - “Administrator” privileges required. Allows the monitoring in “Performance Monitor” of the following values (they are usually cleared at the end of a performance run):
     1.	“messages remaining on the queue”
     2.	“number of messages processed”
-* <a id="excludebyattribute"/>`-excludebyattribute:<filter>[;filter][;filter]` - Exclude a class or method by filter(s) that match attributes that have been applied. An `*` can be used as a wildcard.
-* <a id="excludebyfile"/>`-excludebyfile:<filename>[;<filename>][;<filename>]` - Exclude a class (or methods) by file-filter(s) that match the filenames. An `*` can be used as a wildcard.
+* <a id="excludebyattribute"/>`-excludebyattribute:<attrfilter>[;attrfilter][;attrfilter]` - Exclude a class or method by filter(s) that match attributes that have been applied. An `*` can be used as a wildcard.
+
+  e.g. `-excludebyattribute:*.ExcludeFromCoverageAttribute`
+* <a id="excludebyfile"/>`-excludebyfile:<filename>[;<filename>][;<filename>]` - Exclude a class (or methods) by file-filter(s) that match the filenames. An `*` can be used as a wildcard. An `*` can be used as a wildcard.
 * <a id="excludedirs"/>`-excludedirs:<path to exclude>[;<path to exclude>]` - Assemblies being loaded from these locations will be ignored.
 * <a id="filter"/>`-filter:<filters>` - A list of filters to apply to selectively include or exclude assemblies and classes from coverage results. Using PartCover syntax, where `(+|-)[Assembly-Filter]Type-Filter`.  For example `+[Open*]*` includes all types in assemblies starting with _Open_, `-[*]Core.*` exclude all types in the _Core_ namespace regardless of the assembly. If no filters are supplied then the default inclusive filter `+[*]*` is applied automatically. See [Understanding Filters](#understanding-filters) for more information.
     * NOTE: Multiple filters can be applied by separating them with spaces and enclosing them with quotes: `-filter:"+[*]* -[A*]Name.*"` 
@@ -39,7 +41,9 @@ or
     * `-[Microsoft.VisualBasic]*`
 * <a id="oldStyle"/>`-oldStyle` - Use old style instrumentation – the instrumentation is not Silverlight friendly and is provided to support environments where mscorlib instrumentation is not working.  _ONLY_ use this option if you are encountering `MissingMethodException` like errors when the code is run under OpenCover. The issue could be down to _ngen /Profile_ of the mscorlib which then interferes with the instrumentation. 
 * <a id="output"/>`-output:<output file>` - The location and name of the output Xml file. If no value is supplied then the current directory will be used and the output filename will be `results.xml`.
-* <a id="register"/>`-register[:user]` - Use this switch to register and de-register the code coverage profiler. Alternatively use the optional `user` argument to do per-user registration where the user account does not have administrative permissions. Alternatively use an administrative account to register the profilers using the _regsvr32_ utility. If you do not want to use the registry entries, use <a id="register"/>`-register[:Path32]` or <a id="register"/>`-register[:Path64]`to let opencover select the profiler for you. Depending on your choice it selects the OpenCoverAssemblyLocation/x86/OpenCover.Profiler.dll or OpenCoverAssemblyLocation/x64/OpenCover.Profiler.dll.
+* <a id="register"/>`-register[:user]` - Use this switch to register and de-register the code coverage profiler. Alternatively use the optional `user` argument to do per-user registration where the user account does not have administrative permissions. Alternatively use an administrative account to register the profilers using the _regsvr32_ utility. If you do not want to use the registry entries, use <a id="register"/>`-register[:Path32]` or <a id="register"/>`-register[:Path64]`to let opencover select the profiler for you. Depending on your choice it selects the <OpenCoverAssemblyLocation>/x86/OpenCover.Profiler.dll or <OpenCoverAssemblyLocation>/x64/OpenCover.Profiler.dll.
+
+  You should also consider using path32 and path64 options when profiling .net core targeted applications and .net 4.8 framework.
 * <a id="returntargetcode"/>`-returntargetcode[:<opencoverreturncodeoffset>]` - Return the target process return code instead of the OpenCover console return code. Use the offset to return the OpenCover console at a value outside the range returned by the target process. 
 * <a id="safemode"/>`-safemode:[on|off|yes|no]` - enable or disable safemode - default is on/yes. When safemode is on OpenCover will use a common buffer for all threads in an instrumented process and this may have performance impacts depending on your code and its tests. Turning safemode off uses individual buffers for each thread but this may lead to data loss (uncovered code reported) if the runtime shuts down the instrumented process before the profiler has had time to retrieve the data and shunt it to the host for processing. 
 * <a id="searchdirs"/>`-searchdirs:<path to pdbs>[;<path to pdbs>]` - Alternative locations to look for PDBs.
