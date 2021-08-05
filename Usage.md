@@ -53,6 +53,7 @@ or
 * <a id="targetargs"/>`-targetargs:<target arguments>` - Arguments to be passed to the target process.
 * <a id="targetdir"/>`-targetdir:<target directory>` - The path to the target directory; if the target argument already contains a path then this argument can be used to provide an alternate path where PDB files may be found. 
 * <a id="threshold"/>`-threshold:<max visit count>` - Limits the number of visit counts recorded/reported for an instrumentation point. May have some performance gains as it can reduce the number of messages sent from the profiler. Coverage results should not be affected but will have an obvious impact on the Visit Counts reported.
+* <a id="communicationtimeout"/> `-communicationtimeout:<timeout-ms>` - Determines how long the profiler and the host wait for communication to complete before failing. Defaults to 10s. Max to 60s. Only consider increasing if the assembly being profiled is extremely large. 
 
 
 ### Notes on Spaces in Arguments
