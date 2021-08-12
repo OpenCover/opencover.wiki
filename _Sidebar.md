@@ -1,2 +1,2 @@
 [How to use OpenCover - Usage](https://github.com/OpenCover/opencover/wiki/Usage) 
-[Addressing performance problems with OpenCover](https://github.com/OpenCover/opencover/wiki/Performance-problems-with-OpenCover)
+[Addressing performance problems with OpenCover](https://github.com/OpenCover/opencover/wiki/Addressing-performance-problems-with-OpenCover)
